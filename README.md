@@ -92,25 +92,24 @@ The script opens a Matplotlib window showing actual and predicted daily revenue 
 
 ## Model Results and Coefficient Interpretation
 
-The following values are the coefficients from the fitted 80/20 chronological split. The model uses **October** and **Friday** as the baseline month and weekday because they are the categories dropped by `pd.get_dummies(drop_first=True)`.
+The following values are the coefficients from the exact fitted 80/20 chronological split. The model uses **January** and **Friday** as the baseline month and weekday because they are the categories dropped by `pd.get_dummies(drop_first=True)`. The categories omitted by that process are therefore the baseline categories, not zero-valued coefficient rows.
 
 | Coefficient | Trained value | Plain-English meaning |
 | --- | ---: | --- |
-| Intercept | 398,531.19 | Predicted baseline revenue for DayNumber 0 on a Friday in October, before all non-baseline month and weekday effects |
+| Intercept | 27,988.08 | Predicted baseline revenue for DayNumber 0 on a Friday in January, before all non-baseline month and weekday effects |
 | DayNumber | -14.11 | Each additional day is associated with about 14.11 currency units less predicted revenue, holding month and weekday constant |
-| Month_11 | 0.00 | November had no usable training-column signal in this chronological split, so this effect was estimated as 0 |
-| Month_12 | -359,025.45 | December predicted revenue is about 359,025.45 lower than October, holding day and weekday constant |
-| Month_1 | -370,543.11 | January predicted revenue is about 370,543.11 lower than October, holding day and weekday constant |
-| Month_2 | -377,136.99 | February predicted revenue is about 377,136.99 lower than October, holding day and weekday constant |
-| Month_3 | -372,578.64 | March predicted revenue is about 372,578.64 lower than October, holding day and weekday constant |
-| Month_4 | -373,323.78 | April predicted revenue is about 373,323.78 lower than October, holding day and weekday constant |
-| Month_5 | -366,609.58 | May predicted revenue is about 366,609.58 lower than October, holding day and weekday constant |
-| Month_6 | -368,216.97 | June predicted revenue is about 368,216.97 lower than October, holding day and weekday constant |
-| Month_7 | -368,494.35 | July predicted revenue is about 368,494.35 lower than October, holding day and weekday constant |
-| Month_8 | -368,406.57 | August predicted revenue is about 368,406.57 lower than October, holding day and weekday constant |
-| Month_9 | -355,672.97 | September predicted revenue is about 355,672.97 lower than October, holding day and weekday constant |
+| Month_10 | 0.00 | October has no estimated difference from January in this split because the training column has no independent usable variation |
+| Month_11 | 0.00 | November has no estimated difference from January in this split because the training column has no independent usable variation |
+| Month_12 | 11,517.66 | December is predicted to generate about 11,517.66 more revenue than January, holding day and weekday constant |
+| Month_2 | -6,593.88 | February is predicted to generate about 6,593.88 less revenue than January, holding day and weekday constant |
+| Month_3 | -2,035.53 | March is predicted to generate about 2,035.53 less revenue than January, holding day and weekday constant |
+| Month_4 | -2,780.67 | April is predicted to generate about 2,780.67 less revenue than January, holding day and weekday constant |
+| Month_5 | 3,933.53 | May is predicted to generate about 3,933.53 more revenue than January, holding day and weekday constant |
+| Month_6 | 2,326.14 | June is predicted to generate about 2,326.14 more revenue than January, holding day and weekday constant |
+| Month_7 | 2,048.76 | July is predicted to generate about 2,048.76 more revenue than January, holding day and weekday constant |
+| Month_8 | 2,136.54 | August is predicted to generate about 2,136.54 more revenue than January, holding day and weekday constant |
+| Month_9 | 14,870.14 | September is predicted to generate about 14,870.14 more revenue than January, holding day and weekday constant |
 | Weekday_Monday | 1,810.71 | A Monday is predicted to generate about 1,810.71 more revenue than a Friday, holding day and month constant |
-| Weekday_Saturday | 0.00 | Saturday had no usable training-column signal in this chronological split, so this effect was estimated as 0 |
 | Weekday_Sunday | -14,156.56 | A Sunday is predicted to generate about 14,156.56 less revenue than a Friday, holding day and month constant |
 | Weekday_Thursday | 8,752.33 | A Thursday is predicted to generate about 8,752.33 more revenue than a Friday, holding day and month constant |
 | Weekday_Tuesday | 11,244.24 | A Tuesday is predicted to generate about 11,244.24 more revenue than a Friday, holding day and month constant |
@@ -119,12 +118,12 @@ The following values are the coefficients from the fitted 80/20 chronological sp
 The fitted model produced:
 
 ```text
-R2 Score: -140.260
-MAE: 298982.45
-RMSE: 318806.73
+R2 Score: -0.936
+MAE: 28623.81
+RMSE: 37325.38
 ```
 
-The negative R-squared indicates that this simple linear model performs worse on the chronological test period than a baseline that predicts the test-period mean revenue every day. The very large month coefficients show that month categories should be interpreted as relative effects rather than as independent causal estimates. They can be affected by the strong relationship between month and elapsed day.
+The negative R-squared indicates that this simple linear model performs worse on the chronological test period than a baseline that predicts the test-period mean revenue every day. The month coefficients are relative effects compared with the January baseline, not independent causal estimates. They can be affected by the strong relationship between month and elapsed day.
 
 ## Evaluation Metrics
 
