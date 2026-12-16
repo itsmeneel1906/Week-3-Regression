@@ -2,11 +2,13 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import os
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 # Load dataset
-df = pd.read_csv('C:\\Users\\Neel\\OneDrive\\Desktop\\Week 3 - Regression\\cleaned_online_retail.csv')
+project_dir = os.path.dirname(os.path.abspath(__file__))
+df = pd.read_csv(os.path.join(project_dir, 'cleaned_online_retail.csv'))
 
 # Prepare data
 df['InvoiceDate'] = pd.to_datetime(df['InvoiceDate'], errors='coerce')

@@ -88,25 +88,43 @@ python regression.py
 
 The script opens a Matplotlib window showing actual and predicted daily revenue for the test period.
 
-> **Windows path note:** `regression.py` currently uses an absolute Windows path to load the CSV. If you clone the project to a location other than `C:\Users\Neel\OneDrive\Desktop\Week 3 - Regression`, update the `pd.read_csv(...)` path near the top of `regression.py`.
+> The script resolves `cleaned_online_retail.csv` relative to its own location, so it can run from any clone path.
 
-## Example Output
+## Model Results and Coefficient Interpretation
 
-The script prints metrics and coefficients in the terminal:
+The following values are the coefficients from the fitted 80/20 chronological split. The model uses **October** and **Friday** as the baseline month and weekday because they are the categories dropped by `pd.get_dummies(drop_first=True)`.
+
+| Coefficient | Trained value | Plain-English meaning |
+| --- | ---: | --- |
+| Intercept | 398,531.19 | Predicted baseline revenue for DayNumber 0 on a Friday in October, before all non-baseline month and weekday effects |
+| DayNumber | -14.11 | Each additional day is associated with about 14.11 currency units less predicted revenue, holding month and weekday constant |
+| Month_11 | 0.00 | November had no usable training-column signal in this chronological split, so this effect was estimated as 0 |
+| Month_12 | -359,025.45 | December predicted revenue is about 359,025.45 lower than October, holding day and weekday constant |
+| Month_1 | -370,543.11 | January predicted revenue is about 370,543.11 lower than October, holding day and weekday constant |
+| Month_2 | -377,136.99 | February predicted revenue is about 377,136.99 lower than October, holding day and weekday constant |
+| Month_3 | -372,578.64 | March predicted revenue is about 372,578.64 lower than October, holding day and weekday constant |
+| Month_4 | -373,323.78 | April predicted revenue is about 373,323.78 lower than October, holding day and weekday constant |
+| Month_5 | -366,609.58 | May predicted revenue is about 366,609.58 lower than October, holding day and weekday constant |
+| Month_6 | -368,216.97 | June predicted revenue is about 368,216.97 lower than October, holding day and weekday constant |
+| Month_7 | -368,494.35 | July predicted revenue is about 368,494.35 lower than October, holding day and weekday constant |
+| Month_8 | -368,406.57 | August predicted revenue is about 368,406.57 lower than October, holding day and weekday constant |
+| Month_9 | -355,672.97 | September predicted revenue is about 355,672.97 lower than October, holding day and weekday constant |
+| Weekday_Monday | 1,810.71 | A Monday is predicted to generate about 1,810.71 more revenue than a Friday, holding day and month constant |
+| Weekday_Saturday | 0.00 | Saturday had no usable training-column signal in this chronological split, so this effect was estimated as 0 |
+| Weekday_Sunday | -14,156.56 | A Sunday is predicted to generate about 14,156.56 less revenue than a Friday, holding day and month constant |
+| Weekday_Thursday | 8,752.33 | A Thursday is predicted to generate about 8,752.33 more revenue than a Friday, holding day and month constant |
+| Weekday_Tuesday | 11,244.24 | A Tuesday is predicted to generate about 11,244.24 more revenue than a Friday, holding day and month constant |
+| Weekday_Wednesday | 1,268.13 | A Wednesday is predicted to generate about 1,268.13 more revenue than a Friday, holding day and month constant |
+
+The fitted model produced:
 
 ```text
-R2 Score: [coefficient of determination]
-MAE: [mean absolute error]
-RMSE: [root mean squared error]
-
-Regression Coefficients:
-Intercept: [model intercept]
-DayNumber: [trend coefficient]
-Month_*: [month coefficients]
-Weekday_*: [weekday coefficients]
+R2 Score: -140.260
+MAE: 298982.45
+RMSE: 318806.73
 ```
 
-The values are calculated from the chronological test split each time the script runs.
+The negative R-squared indicates that this simple linear model performs worse on the chronological test period than a baseline that predicts the test-period mean revenue every day. The very large month coefficients show that month categories should be interpreted as relative effects rather than as independent causal estimates. They can be affected by the strong relationship between month and elapsed day.
 
 ## Evaluation Metrics
 
